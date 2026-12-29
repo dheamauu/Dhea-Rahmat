@@ -105,5 +105,5 @@ $('#rsvp').onclick=async()=>{const nama=$('#nama').value.trim(),b=$('#rsvp');if(
   if($('#hadir').value==='Hadir'){$('#ticket').hidden=false;qr('#qrin',location.origin+location.pathname+'?checkin='+r.id)}}
  catch(e){$('#status').textContent='Gagal terkirim. Coba lagi.';b.disabled=false}};
 $('#cek').onclick=()=>post({aksi:'checkin',id:P.get('checkin'),pin:$('#pin').value}).then(r=>$('#hasil').textContent=r.pesan).catch(e=>$('#hasil').textContent=e.message);
-fetch(API).then(r=>r.json()).then(render).catch(()=>$('#msg').textContent='Undangan belum bisa dimuat. Cek URL Web App di index.html.');
+fetch(API).then(r=>r.json()).then(render).catch(e=>{const m=$('#msg');m.hidden=false;m.textContent='Gagal: '+e.message});
 </script></body></html>
